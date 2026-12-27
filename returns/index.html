@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Returns &amp; Exchanges | +961</title>
+  <meta name="description" content="Exchange a +961 piece for another size, or tell us it arrived damaged or wrong. Send a request and we arrange the pickup.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* +961 returns and exchanges: a page of its own, separate from the shop's files */
+    @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "EB Garamond"; src: url("../assets/fonts/eb-garamond-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    :root { --ink: #111111; --sub: #6E6E6E; --line: #D9D9D9; --soft: #F4F4F2; --err: #D91C1C; --warn-bg: #FFF6E0; --warn: #7A5300; --ok: #12703A; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: #FFFFFF; color: var(--ink); font: 400 16px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    a { color: inherit; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 20px; background: rgba(255, 255, 255, .96); border-bottom: 1px solid #ECECEC; }
+    .logo { font: 500 30px/1 "EB Garamond", Garamond, "Times New Roman", serif; text-decoration: none; letter-spacing: -.01em; }
+    .top__wa { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+    .top__wa svg { width: 22px; height: 22px; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 36px 20px 80px; }
+    h1 { margin: 0; font-size: clamp(28px, 6vw, 36px); line-height: 1.1; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .lead { margin: 12px 0 0; color: var(--sub); }
+    .policy { display: grid; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+    .policy li { padding: 16px 18px; border-radius: 12px; background: var(--soft); }
+    .policy b { display: block; margin-bottom: 2px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .policy span { font-size: 15px; color: #3A3A3A; }
+    h2 { margin: 40px 0 14px; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+    .stack { display: grid; gap: 12px; }
+    /* boxes: the name sits inside until something is typed, then moves to the top */
+    .f { position: relative; min-width: 0; }
+    .f__in { display: block; width: 100%; height: 54px; padding: 0 13px; border: 1px solid var(--line); border-radius: 6px; background: #FFFFFF; font-family: inherit; font-size: 16px; line-height: 20px; font-weight: 400; color: var(--ink); outline: none; -webkit-appearance: none; appearance: none; }
+    textarea.f__in { height: auto; min-height: 104px; padding: 16px 13px; resize: vertical; line-height: 1.45; }
+    .f__in::placeholder { color: #8A8A8A; opacity: 1; }
+    .f__in:focus { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+    .f__lab { position: absolute; left: 14px; right: 14px; top: 7px; overflow: hidden; font-size: 12px; line-height: 16px; color: var(--sub); white-space: nowrap; text-overflow: ellipsis; pointer-events: none; visibility: hidden; }
+    input.f__in:not(:placeholder-shown) { padding-top: 18px; }
+    input.f__in:not(:placeholder-shown) + .f__lab { visibility: visible; }
+    textarea.f__in:not(:placeholder-shown) { padding-top: 26px; }
+    textarea.f__in:not(:placeholder-shown) + .f__lab { visibility: visible; }
+    .f--sel .f__in { padding: 18px 40px 0 13px; cursor: pointer; text-overflow: ellipsis; }
+    .f--sel .f__lab { visibility: visible; right: 40px; }
+    .f--sel::after { content: ""; position: absolute; right: 17px; top: 23px; width: 7px; height: 7px; border-right: 1.6px solid #707070; border-bottom: 1.6px solid #707070; transform: rotate(45deg); pointer-events: none; }
+    input[type="date"].f__in { padding-top: 18px; }
+    input[type="date"].f__in + .f__lab { visibility: visible; }
+    .f__err { display: none; margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--err); }
+    .f.is-bad .f__in { border-color: var(--err); box-shadow: 0 0 0 1px var(--err); }
+    .f.is-bad .f__err { display: block; }
+    .hint { margin: -2px 0 0; font-size: 13px; color: var(--sub); }
+    /* what happened: three boxes side by side */
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; border: 0; margin: 0; padding: 0; }
+    .tile { position: relative; }
+    .tile input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .tile label { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; height: 100%; min-height: 112px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .tile svg { width: 30px; height: 30px; }
+    .tile b { font-size: 14px; line-height: 1.25; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .tile small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: var(--sub); }
+    .tile input:checked + label { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .tile input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .tiles.is-bad .tile label { border-color: var(--err); }
+    /* the pieces */
+    .item { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+    .item__img { width: 64px; height: 80px; border-radius: 6px; object-fit: cover; background: var(--soft); }
+    .item__fields { display: grid; gap: 10px; }
+    .item__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .item__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .item__head .f { flex: 1; }
+    .item__remove { flex: none; display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #FFFFFF; color: var(--sub); cursor: pointer; }
+    .item__remove:hover { color: var(--ink); border-color: var(--ink); }
+    #r-order:not(:placeholder-shown) { text-transform: uppercase; }
+    .add { justify-self: start; padding: 8px 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+    .add[hidden], .item__remove[hidden], [data-new-size][hidden] { display: none; }
+    .note { margin: 0; padding: 12px 14px; border-radius: 8px; font-size: 14px; line-height: 1.45; }
+    .note[hidden] { display: none; }
+    .note--warn { background: var(--warn-bg); color: var(--warn); }
+    .note--info { background: var(--soft); color: #3A3A3A; }
+    .check { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.4; cursor: pointer; }
+    .check input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--ink); }
+    .check[hidden] { display: none; }
+    .check.is-bad { color: var(--err); }
+    .fee { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px; }
+    .fee b { font-weight: 700; }
+    .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin-top: 22px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--ink); color: #FFFFFF; font-family: inherit; font-size: 15px; line-height: 1; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+    .btn:disabled { opacity: .55; cursor: progress; }
+    .btn--line { background: #FFFFFF; color: var(--ink); border: 1px solid var(--ink); }
+    .btn--wa { background: #25D366; color: #111111; gap: 10px; }
+    .btn--wa svg { width: 20px; height: 20px; }
+    .small { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--sub); text-align: center; }
+    .form-err { margin: 14px 0 0; color: var(--err); font-size: 14px; text-align: center; }
+    .form-err[hidden] { display: none; }
+    .done { padding-top: 10px; text-align: center; }
+    .done[hidden], form[hidden] { display: none; }
+    .done__tick { display: inline-flex; width: 56px; height: 56px; align-items: center; justify-content: center; border-radius: 50%; background: var(--ok); color: #FFFFFF; }
+    .done__ref { margin: 18px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sub); }
+    .done h1 { margin-top: 6px; }
+    .done p { margin: 12px auto 0; max-width: 460px; color: #3A3A3A; }
+    .foot { margin-top: 48px; font-size: 13px; color: var(--sub); text-align: center; }
+    .foot a { margin: 0 8px; }
+    .hp { position: absolute; left: -9999px; }
+    @media (max-width: 479px) {
+      .tiles { grid-template-columns: minmax(0, 1fr); }
+      .tile label { flex-direction: row; align-items: center; justify-content: flex-start; min-height: 0; }
+      .item { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 12px; }
+      .item__img { width: 48px; height: 60px; }
+      .item__head { gap: 8px; }
+      .item__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+      .f__in::placeholder { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../" aria-label="+961, back to the shop">+961</a>
+    <a class="top__wa" href="https://wa.me/9613179666" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8.2 8.2 0 1 1 6.9 3.8zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+  </header>
+
+  <main class="wrap">
+    <form id="ret" novalidate>
+      <h1>Returns &amp; exchanges</h1>
+      <p class="lead">Need another size, or did something arrive damaged or wrong? Send us a request and we arrange the pickup.</p>
+      <ul class="policy">
+        <li><b>Another size</b><span>Within 7 days of delivery. The piece must be unworn and unwashed, with its original packaging. Inside Lebanon the exchange costs one $4 delivery: we collect your piece and bring the new one in the same trip.</span></li>
+        <li><b>Damaged or wrong piece</b><span>Tell us within 48 hours of delivery and we replace it for free.</span></li>
+        <li><b>No refunds</b><span>We offer exchanges rather than refunds.</span></li>
+      </ul>
+
+      <h2>Your order</h2>
+      <div class="grid2">
+        <div class="f"><input class="f__in" id="r-order" name="order" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Order number" aria-describedby="r-order-err r-order-hint"><label class="f__lab" for="r-order">Order number</label><p class="f__err" id="r-order-err">Enter your order number</p></div>
+        <div class="f"><input class="f__in" id="r-delivered" name="delivered" type="date" aria-describedby="r-delivered-err"><label class="f__lab" for="r-delivered">Delivered on</label><p class="f__err" id="r-delivered-err">Pick the day your order arrived</p></div>
+      </div>
+      <p class="hint" id="r-order-hint" style="margin-top:8px">It starts with 961-, like 961-K3P2Q. You can find it in your order confirmation or WhatsApp message.</p>
+
+      <h2>What happened?</h2>
+      <fieldset class="tiles" data-reasons aria-describedby="r-reason-err">
+        <legend class="sr-only">What happened?</legend>
+        <div class="tile"><input type="radio" name="reason" id="r-size" value="size"><label for="r-size"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h22M21 5l6 6-6 6M27 21H5M11 15l-6 6 6 6"/></svg><span><b>Another size</b><small>Swap for S, M or L</small></span></label></div>
+        <div class="tile"><input type="radio" name="reason" id="r-damaged" value="damaged"><label for="r-damaged"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5l-6 4 3 5 3-2v15h10V12l3 2 3-5-6-4c-1 2-3 3-5 3s-4-1-5-3z"/><path d="M14 16l2 3-2 2 2 3"/></svg><span><b>Arrived damaged</b><small>Free replacement</small></span></label></div>
+        <div class="tile"><input type="radio" name="reason" id="r-wrong" value="wrong"><label for="r-wrong"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="22" height="18" rx="2"/><path d="M5 14h22M13 4l3 5 3-5M13 19l6 5M19 19l-6 5"/></svg><span><b>Wrong piece sent</b><small>Free replacement</small></span></label></div>
+      </fieldset>
+      <p class="f__err" id="r-reason-err" data-reason-err style="margin-top:8px">Choose what happened</p>
+      <p class="note note--warn" data-late hidden style="margin-top:12px"></p>
+
+      <h2>Which pieces?</h2>
+      <div class="stack" data-items></div>
+      <button class="add" type="button" data-add>+ Add another piece</button>
+
+      <div class="stack" style="margin-top:12px">
+        <div class="f" data-details-field><textarea class="f__in" id="r-details" name="details" rows="3" placeholder="Tell us more (optional)" aria-describedby="r-details-err"></textarea><label class="f__lab" for="r-details" data-details-label>Tell us more (optional)</label><p class="f__err" id="r-details-err">Tell us what is damaged or what you received instead</p></div>
+        <p class="note note--info" data-photos hidden>After you send this, add photos of the piece on WhatsApp so we can see the problem. The button is on the next screen.</p>
+        <label class="check" data-condition hidden><input type="checkbox" name="condition"><span>The piece is unworn and unwashed, with its original packaging.</span></label>
+      </div>
+
+      <h2>Pickup</h2>
+      <div class="stack">
+        <div class="f f--sel"><select class="f__in" id="r-country" name="country"><option selected>Lebanon</option><option>Outside Lebanon</option></select><label class="f__lab" for="r-country">Country/Region</label></div>
+        <div class="grid2">
+          <div class="f"><input class="f__in" id="r-first" name="first" type="text" autocomplete="given-name" placeholder="First name" aria-describedby="r-first-err"><label class="f__lab" for="r-first">First name</label><p class="f__err" id="r-first-err">Enter a first name</p></div>
+          <div class="f"><input class="f__in" id="r-last" name="last" type="text" autocomplete="family-name" placeholder="Last name" aria-describedby="r-last-err"><label class="f__lab" for="r-last">Last name</label><p class="f__err" id="r-last-err">Enter a last name</p></div>
+        </div>
+        <div class="f"><input class="f__in" id="r-address" name="address" type="text" autocomplete="address-line1" placeholder="Address" aria-describedby="r-address-err"><label class="f__lab" for="r-address">Address</label><p class="f__err" id="r-address-err">Enter the address we collect from</p></div>
+        <div class="f"><input class="f__in" id="r-address2" name="address2" type="text" autocomplete="address-line2" placeholder="Apartment, floor, landmark (optional)"><label class="f__lab" for="r-address2">Apartment, floor, landmark (optional)</label></div>
+        <div class="f"><input class="f__in" id="r-city" name="city" type="text" autocomplete="address-level2" placeholder="City" aria-describedby="r-city-err"><label class="f__lab" for="r-city">City</label><p class="f__err" id="r-city-err">Enter a city</p></div>
+        <div class="f"><input class="f__in" id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone" aria-describedby="r-phone-err"><label class="f__lab" for="r-phone">Phone</label><p class="f__err" id="r-phone-err">Enter a phone number so we can arrange the pickup</p></div>
+        <div class="f"><input class="f__in" id="r-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email (optional)" aria-describedby="r-email-err"><label class="f__lab" for="r-email">Email (optional)</label><p class="f__err" id="r-email-err">Check your email address, or leave it empty</p></div>
+        <p class="note note--info" data-abroad hidden>Ordered from outside Lebanon? Send the request and we message you about sending the piece back and what it costs.</p>
+      </div>
+
+      <div class="fee"><span>Exchange delivery</span><b data-fee>Choose what happened</b></div>
+
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" data-send>Send request</button>
+      <p class="form-err" data-form-err role="alert" hidden></p>
+      <p class="small">We only use your details for this exchange. <a href="../privacy.html">Privacy policy</a></p>
+    </form>
+
+    <section class="done" data-done hidden aria-live="polite">
+      <span class="done__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <p class="done__ref" data-done-ref></p>
+      <h1 tabindex="-1" data-done-title>Request sent</h1>
+      <p data-done-text></p>
+      <a class="btn btn--wa" data-done-wa href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8.2 8.2 0 1 1 6.9 3.8z"/></svg><span data-done-wa-text>Message us on WhatsApp</span></a>
+      <a class="btn btn--line" href="../">Back to the shop</a>
+    </section>
+
+    <p class="foot"><a href="../">Shop</a><a href="../faq.html">FAQ</a><a href="../size-guide.html">Size guide</a></p>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    var WEB3FORMS_KEY = '4537d6ea-4e0d-40dd-b674-000211899699';   // the same form service as the shop's order emails
+    var WHATSAPP = '9613179666';
+    var EXCHANGE_FEE = 4;                                            // one delivery fee, as in the shop's FAQ
+    var PIECES = {
+      hoodie: { name: '+961 Hoodie', colour: 'Black', img: '../assets/img/hoodie-front-400.webp' },
+      tshirt: { name: '+961 T-Shirt', colour: 'White', img: '../assets/img/tshirt-front-400.webp' }
+    };
+    var SIZES = ['S', 'M', 'L'];
+    var MAX_ITEMS = 4;
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var form = $('#ret'), itemsBox = $('[data-items]'), addBtn = $('[data-add]');
+    var ref = 'R-' + Date.now().toString(36).slice(-5).toUpperCase();
+
+    // the day it arrived can't be after today
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    form.delivered.max = iso(today);
+
+    function reason() { var r = $('input[name="reason"]:checked'); return r ? r.value : ''; }
+    function abroad() { return form.country.value !== 'Lebanon'; }
+
+    // one box per piece: which piece, the size they have, how many, and (for another size) the size they want
+    var n = 0;
+    function addItem() {
+      n++;
+      var id = 'i' + n, div = document.createElement('div');
+      div.className = 'item'; div.setAttribute('data-item', '');
+      var sizeOpts = function (ph) { return '<option value="">' + ph + '</option>' + SIZES.map(function (s) { return '<option>' + s + '</option>'; }).join(''); };
+      div.innerHTML =
+        '<img class="item__img" alt="" width="64" height="80" src="' + PIECES.hoodie.img + '">' +
+        '<div class="item__fields">' +
+          '<div class="item__head"><div class="f f--sel"><select class="f__in" id="' + id + '-p" data-piece>' +
+            '<option value="hoodie">+961 Hoodie, Black</option><option value="tshirt">+961 T-Shirt, White</option></select><label class="f__lab" for="' + id + '-p">Piece</label></div>' +
+            '<button class="item__remove" type="button" data-remove aria-label="Remove this piece"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>' +
+          '<div class="item__row">' +
+            '<div class="f f--sel"><select class="f__in" id="' + id + '-s" data-size aria-describedby="' + id + '-s-err">' + sizeOpts('Choose') + '</select><label class="f__lab" for="' + id + '-s">Your size</label><p class="f__err" id="' + id + '-s-err">Choose a size</p></div>' +
+            '<div class="f f--sel" data-new-size hidden><select class="f__in" id="' + id + '-n" data-want aria-describedby="' + id + '-n-err">' + sizeOpts('Choose') + '</select><label class="f__lab" for="' + id + '-n">New size</label><p class="f__err" id="' + id + '-n-err">Choose a different size</p></div>' +
+            '<div class="f f--sel"><select class="f__in" id="' + id + '-q" data-qty><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><label class="f__lab" for="' + id + '-q">How many</label></div>' +
+          '</div>' +
+        '</div>';
+      itemsBox.appendChild(div);
+      $('[data-piece]', div).addEventListener('change', function () { $('.item__img', div).src = PIECES[this.value].img; });
+      $('[data-remove]', div).addEventListener('click', function () { div.remove(); sync(); });
+      $$('select', div).forEach(function (s) { s.addEventListener('change', function () { if (s.closest('.f').classList.contains('is-bad')) check(); }); });
+      sync();
+      return div;
+    }
+
+    // what the page shows depends on what happened and where the customer is
+    function sync() {
+      var r = reason(), items = $$('[data-item]', itemsBox);
+      items.forEach(function (it) { $('[data-new-size]', it).hidden = r !== 'size'; $('[data-remove]', it).hidden = items.length < 2; });
+      addBtn.hidden = items.length >= MAX_ITEMS;
+      $('[data-condition]').hidden = r !== 'size';
+      $('[data-photos]').hidden = !(r === 'damaged' || r === 'wrong');
+      $('[data-abroad]').hidden = !abroad();
+      var details = r === 'damaged' ? 'What is damaged?' : r === 'wrong' ? 'What did you receive instead?' : 'Tell us more (optional)';
+      form.details.placeholder = details; $('[data-details-label]').textContent = details;
+      $('[data-fee]').textContent = !r ? 'Choose what happened' : r !== 'size' ? 'Free' : abroad() ? 'We message you with the cost' : '$' + EXCHANGE_FEE + ', paid to the driver';
+      lateNote();
+    }
+    // a gentle note (not a block) when the request comes after the window in the FAQ
+    function daysSince() {
+      var v = form.delivered.value; if (!v) return null;
+      var d = new Date(v + 'T00:00:00'); if (isNaN(d)) return null;
+      return Math.round((today - d) / 864e5);
+    }
+    function lateNote() {
+      var r = reason(), days = daysSince(), el = $('[data-late]'), limit = r === 'size' ? 7 : 2;
+      var late = r && days !== null && days > limit;
+      el.hidden = !late;
+      if (late) el.textContent = (r === 'size' ? 'Size exchanges are within 7 days of delivery' : 'Damaged or wrong pieces should be reported within 48 hours') + ', and your order arrived ' + days + ' days ago. You can still send the request and we will look at it.';
+    }
+
+    // checks before sending
+    function bad(el, isBad) { var f = el.closest('.f'); if (f) f.classList.toggle('is-bad', isBad); el.setAttribute('aria-invalid', isBad ? 'true' : 'false'); return isBad ? el : null; }
+    function check() {
+      var r = reason(), out = [];
+      var push = function (x) { if (x) out.push(x); };
+      push(bad(form.order, form.order.value.trim().replace(/\s/g, '').length < 4));
+      var days = daysSince();
+      push(bad(form.delivered, days === null || days < 0));
+      var tiles = $('[data-reasons]'); tiles.classList.toggle('is-bad', !r); $('[data-reason-err]').style.display = r ? 'none' : 'block';
+      if (!r) out.push($('#r-size'));
+      $$('[data-item]', itemsBox).forEach(function (it) {
+        var have = $('[data-size]', it), want = $('[data-want]', it);
+        push(bad(have, !have.value));
+        if (r === 'size') push(bad(want, !want.value || want.value === have.value)); else bad(want, false);
+      });
+      push(bad(form.details, (r === 'damaged' || r === 'wrong') && form.details.value.trim().length < 3));
+      var cond = $('[data-condition]'), condBad = r === 'size' && !form.condition.checked;
+      cond.classList.toggle('is-bad', condBad); if (condBad) out.push(form.condition);
+      push(bad(form.first, !form.first.value.trim()));
+      push(bad(form.last, !form.last.value.trim()));
+      push(bad(form.address, form.address.value.trim().length < 3));
+      push(bad(form.city, form.city.value.trim().length < 2));
+      push(bad(form.phone, form.phone.value.replace(/\D/g, '').length < 7));
+      push(bad(form.email, !!form.email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())));
+      return out;
+    }
+
+    function pieceLines() {
+      var r = reason();
+      return $$('[data-item]', itemsBox).map(function (it) {
+        var p = PIECES[$('[data-piece]', it).value], q = $('[data-qty]', it).value, have = $('[data-size]', it).value, want = $('[data-want]', it).value;
+        return q + ' x ' + p.name + ' (' + p.colour + '), size ' + have + (r === 'size' ? ' -> wants size ' + want : '');
+      });
+    }
+    var REASONS = { size: 'Another size (exchange)', damaged: 'Arrived damaged (free replacement)', wrong: 'Wrong piece sent (free replacement)' };
+    function beirutNow() {
+      try { return new Date().toLocaleString('en-GB', { timeZone: 'Asia/Beirut', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) + ' (Beirut time)'; } catch (e) { return new Date().toString(); }
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var errs = check(), errBox = $('[data-form-err]');
+      errBox.hidden = true;
+      if (errs.length) {
+        var first = errs[0], box = first.closest('.f') || first.closest('.tiles') || first.closest('.check') || first;
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (x) { first.focus(); } }, 400);
+        return;
+      }
+      if (form.botcheck.checked) return;
+      var r = reason(), days = daysSince(), order = form.order.value.trim().toUpperCase().replace(/\s+/g, '');
+      var name = (form.first.value.trim() + ' ' + form.last.value.trim()).trim();
+      var address = [form.address.value.trim(), form.address2.value.trim()].filter(Boolean).join(', ');
+      var data = new FormData();
+      data.append('access_key', WEB3FORMS_KEY);
+      data.append('subject', 'New +961 return request ' + ref + ': ' + (r === 'size' ? 'size exchange' : r === 'damaged' ? 'damaged piece' : 'wrong piece') + ', order ' + order);
+      data.append('from_name', '+961 Returns');
+      data.append('Request number', ref);
+      data.append('Order number', order);
+      data.append('What happened', REASONS[r]);
+      data.append('Pieces', pieceLines().join(' | '));
+      data.append('Delivered on', form.delivered.value + ' (' + days + (days === 1 ? ' day' : ' days') + ' ago' + ((r === 'size' ? days > 7 : days > 2) ? ', AFTER the ' + (r === 'size' ? '7-day' : '48-hour') + ' window' : ', within the ' + (r === 'size' ? '7-day' : '48-hour') + ' window') + ')');
+      data.append('Condition', r === 'size' ? 'Customer confirms: unworn, unwashed, original packaging' : 'Not needed (damaged or wrong piece)');
+      data.append('Details', form.details.value.trim().replace(/\s*\n\s*/g, ' ') || 'None');
+      if (r !== 'size') data.append('Photos', 'Customer was asked to send photos on WhatsApp with ' + ref);
+      data.append('Exchange delivery', r !== 'size' ? 'Free' : abroad() ? 'Outside Lebanon: tell them the cost' : '$' + EXCHANGE_FEE + ', paid to the driver');
+      data.append('Full name', name);
+      data.append('Phone number', form.phone.value.trim());
+      data.append('Email', form.email.value.trim() || 'Not given');
+      data.append('Pickup', form.country.value);
+      data.append('City', form.city.value.trim());
+      data.append('Pickup address', address);
+      data.append('Sent', beirutNow());
+      if (form.email.value.trim()) data.append('replyto', form.email.value.trim());
+      var send = $('[data-send]'); send.disabled = true; send.textContent = 'Sending…';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok || j.success === false) throw new Error('not sent'); }); })
+        .then(function () { done(r, order, name); })
+        .catch(function () {
+          send.disabled = false; send.textContent = 'Send request';
+          errBox.innerHTML = '';
+          errBox.appendChild(document.createTextNode('Your request did not go through. Check your internet and try again, or '));
+          var a = document.createElement('a'); a.href = waLink(r, order, name, true); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'send it on WhatsApp';
+          errBox.appendChild(a); errBox.appendChild(document.createTextNode('.'));
+          errBox.hidden = false;
+        });
+    });
+
+    function waLink(r, order, name, full) {
+      var lines = full
+        ? ['Hi +961, I would like to ' + (r === 'size' ? 'exchange for another size' : 'report a ' + (r === 'damaged' ? 'damaged' : 'wrong') + ' piece') + '.', 'Order: ' + order, pieceLines().map(function (l) { return '- ' + l; }).join('\n'), 'Name: ' + name, 'Phone: ' + form.phone.value.trim(), 'Address: ' + [form.address.value.trim(), form.address2.value.trim(), form.city.value.trim()].filter(Boolean).join(', ')]
+        : r === 'size' ? ['Hi +961, about my exchange request ' + ref + ' (order ' + order + ').'] : ['Hi +961, here are the photos for my return request ' + ref + ' (order ' + order + ').'];
+      return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
+    }
+    function done(r, order, name) {
+      form.hidden = true;
+      var box = $('[data-done]'); box.hidden = false;
+      $('[data-done-ref]').textContent = 'Request ' + ref + ' · Order ' + order;
+      $('[data-done-title]').textContent = 'Thank you, ' + form.first.value.trim();
+      $('[data-done-text]').textContent = r === 'size'
+        ? 'We have your exchange request. We will call you on ' + form.phone.value.trim() + ' to arrange the pickup and bring your new size. Keep the piece unworn, with its packaging.'
+        : 'We have your request. Send us photos of the piece on WhatsApp, then we will call you on ' + form.phone.value.trim() + ' to arrange a free replacement.';
+      $('[data-done-wa]').href = waLink(r, order, name, false);
+      $('[data-done-wa-text]').textContent = r === 'size' ? 'Message us on WhatsApp' : 'Send photos on WhatsApp';
+      window.scrollTo(0, 0);
+      setTimeout(function () { $('[data-done-title]').focus(); }, 50);
+    }
+
+    // wiring
+    $$('input[name="reason"]').forEach(function (x) { x.addEventListener('change', function () { sync(); if ($('[data-reasons]').classList.contains('is-bad')) check(); }); });
+    form.country.addEventListener('change', sync);
+    form.delivered.addEventListener('change', function () { lateNote(); if (form.delivered.closest('.f').classList.contains('is-bad')) check(); });
+    form.addEventListener('input', function (e) { var f = e.target.closest && e.target.closest('.f'); if (f && f.classList.contains('is-bad')) check(); });
+    form.condition.addEventListener('change', function () { if ($('[data-condition]').classList.contains('is-bad')) check(); });
+    addBtn.addEventListener('click', function () { var it = addItem(); $('[data-piece]', it).focus(); });
+    addItem();
+    // a link can pick the reason: returns/?reason=size
+    try { var q = new URLSearchParams(location.search).get('reason'); if (q && $('#r-' + q)) { $('#r-' + q).checked = true; sync(); } } catch (e) { /* ignore */ }
+  })();
+  </script>
+</body>
+</html>
