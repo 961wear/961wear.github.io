@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Returns &amp; Exchanges | +961</title>
+  <title>Exchanges | +961</title>
   <meta name="description" content="Exchange a +961 piece for another size, or tell us it arrived damaged or wrong. Send a request and we arrange the pickup.">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
@@ -341,8 +341,7 @@
   <main class="wrap">
     <section class="intro" data-intro>
       <div class="hero">
-        <p class="hero__kicker" data-rv><i aria-hidden="true"></i>Returns are open</p>
-        <h1 aria-label="Returns and exchanges"><span class="w" aria-hidden="true"><span style="--i:0">Returns</span></span> <span class="w" aria-hidden="true"><span style="--i:1">&amp;</span></span> <span class="w" aria-hidden="true"><span style="--i:2">exchanges</span></span></h1>
+        <h1 aria-label="Exchanges"><span class="w" aria-hidden="true"><span style="--i:0">Exchanges</span></span></h1>
         <p class="lead" data-rv style="--d:350">Need another size, or did something arrive damaged or wrong? Send us a request in a minute and we arrange the pickup.</p>
       </div>
       <ol class="how" data-rv data-how style="--d:150">
@@ -675,7 +674,7 @@
     function waLink(r, order, name, full) {
       var lines = full
         ? ['Hi +961, I would like to ' + (r === 'size' ? 'exchange for another size' : 'report a ' + (r === 'damaged' ? 'damaged' : 'wrong') + ' piece') + '.', 'Order: ' + order, pieceLines().map(function (l) { return '- ' + l; }).join('\n'), 'Name: ' + name, 'Phone: ' + form.phone.value.trim(), 'Address: ' + [form.address.value.trim(), form.address2.value.trim(), form.city.value.trim()].filter(Boolean).join(', ')]
-        : r === 'size' ? ['Hi +961, about my exchange request ' + ref + ' (order ' + order + ').'] : ['Hi +961, here are the photos for my return request ' + ref + ' (order ' + order + ').'];
+        : r === 'size' ? ['Hi +961, about my exchange request ' + ref + ' (order ' + order + ').'] : ['Hi +961, here are the photos for my replacement request ' + ref + ' (order ' + order + ').'];
       return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
     }
     // a small burst of black, grey and green pieces from the tick
