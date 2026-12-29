@@ -244,7 +244,7 @@
 
     /* ---------- done ---------- */
     .done { max-width: 620px; margin: 0 auto; padding: 60px 0 90px; text-align: center; }
-    .done[hidden], .layout[hidden], .intro[hidden] { display: none; }
+    .done[hidden], .layout[hidden], .intro[hidden], .xhelp[hidden] { display: none; }
     .done.in > * { animation: fadeUp .7s var(--ease) both; }
     .done.in > *:nth-child(2) { animation-delay: .25s; } .done.in > *:nth-child(3) { animation-delay: .35s; } .done.in > *:nth-child(4) { animation-delay: .45s; } .done.in > *:nth-child(5) { animation-delay: .55s; } .done.in > *:nth-child(6) { animation-delay: .65s; } .done.in > *:nth-child(7) { animation-delay: .75s; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } }
@@ -317,12 +317,94 @@
       .js .w > span { transform: none; }
       .js [data-rv] { opacity: 1; transform: none; }
     }
+    /* 29 Dec 2026: links back to the shop, help, questions and a full footer */
+    .sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .top__bar { gap: 16px; }
+    .top__nav { display: flex; gap: 22px; margin-right: auto; margin-left: 28px; }
+    .top__nav a { position: relative; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--sub); transition: color .2s; }
+    .top__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+    .top__nav a:hover { color: var(--ink); }
+    .top__nav a:hover::after { transform: scaleX(1); }
+    @media (max-width: 719px) { .top__more { display: none; } .top__nav { margin-left: 16px; } }
+    .xhelp { margin: 88px 0 0; }
+    .xhelp__card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 18px; background: var(--soft); }
+    .xhelp__icon { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 50%; background: #25D366; color: #111111; }
+    .xhelp__icon svg { width: 24px; height: 24px; }
+    .xhelp__text { display: grid; gap: 4px; }
+    .xhelp__text b { font-size: 17px; }
+    .xhelp__text span { color: var(--sub); font-size: 15px; }
+    .xhelp__btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: transform .3s var(--spring), box-shadow .3s; }
+    .xhelp__btn svg, .xfaq__size svg, .xnews__btn svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+    .xhelp__btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0, 0, 0, .14); }
+    .xhelp__btn:hover svg, .xfaq__size:hover svg, .xnews__btn:hover svg { transform: translateX(3px); }
+    .xfaq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 64px; margin-top: 88px; }
+    .xfaq__kicker, .xfoot__label { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sub); }
+    .xfaq__head h2 { margin: 0 0 18px; font-size: clamp(30px, 4vw, 44px); line-height: 1.05; letter-spacing: -.02em; }
+    .xfaq__size { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+    .xfaq__list { border-top: 1px solid var(--line); }
+    .xfaq__list details { border-bottom: 1px solid var(--line); }
+    .xfaq__list summary { position: relative; display: block; padding: 22px 44px 22px 0; font-size: 17px; font-weight: 600; cursor: pointer; list-style: none; transition: color .2s; }
+    .xfaq__list summary::-webkit-details-marker { display: none; }
+    .xfaq__list summary::before, .xfaq__list summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 1.6px; margin-top: -.8px; background: currentColor; transition: transform .35s var(--ease); }
+    .xfaq__list summary::after { transform: rotate(90deg); }
+    .xfaq__list details[open] summary::after { transform: rotate(0deg); }
+    .xfaq__list summary:hover { color: var(--sub); }
+    .xfaq__list details p { margin: -6px 0 22px; max-width: 60ch; color: var(--sub); line-height: 1.6; }
+    .xfaq__list details[open] p { animation: xfaq-in .4s var(--ease); }
+    @keyframes xfaq-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    .xfoot { margin-top: 120px; padding: 64px 0 40px; border-top: 1px solid #ECECEC; }
+    .xnews { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 28px 48px; padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--line); }
+    .xnews__title { margin: 0 0 10px; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; letter-spacing: -.02em; text-transform: uppercase; }
+    .xnews__sub { margin: 0; color: var(--sub); max-width: 44ch; }
+    .xnews__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+    .xnews__field { display: flex; height: 56px; padding: 4px; border: 1px solid var(--ink); border-radius: 999px; transition: box-shadow .2s; }
+    .xnews__field:focus-within { box-shadow: 0 0 0 3px rgba(17, 17, 17, .1); }
+    .xnews__field.is-bad { border-color: var(--err); box-shadow: 0 0 0 3px rgba(217, 28, 28, .12); }
+    .xnews__input { flex: 1 1 0; width: 100%; min-width: 0; padding: 0 18px; border: 0; background: none; font: inherit; font-size: 16px; color: inherit; outline: none; }
+    .xnews__btn { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: transform .2s; }
+    .xnews__btn:active { transform: scale(.97); }
+    .xnews__btn[disabled] { opacity: .6; }
+    .xnews__msg { margin: 0; min-height: 1.4em; font-size: 14px; }
+    .xnews__msg.is-bad { color: var(--err); }
+    .xnews__msg.is-ok { color: var(--ok); }
+    .xnews__legal { margin: 0; font-size: 12px; color: var(--sub); }
+    .xnews__legal a { color: inherit; }
+    .xfoot__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px 48px; }
+    .xfoot__logo { display: inline-block; font: 500 clamp(84px, 14vw, 168px)/.85 "EB Garamond", Garamond, "Times New Roman", serif; letter-spacing: -.03em; text-decoration: none; }
+    .xfoot__brand p { margin: 18px 0 0; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 14px; }
+    .xfoot__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+    .xfoot__cols a { display: block; padding: 6px 0; font-size: 15px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; transition: opacity .2s; }
+    .xfoot__cols a:hover { opacity: .55; }
+    .xfoot__pay { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 48px; }
+    .xfoot__pay .xfoot__label { margin: 0; }
+    .xfoot__pay ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .xfoot__pay li { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+    .xfoot__pay li img { height: 14px; width: auto; display: block; }
+    .xfoot__pay li svg { width: 18px; height: 18px; }
+    .xpay-cash { border: 1px solid var(--line); font-size: 11px !important; letter-spacing: .1em; text-transform: uppercase; }
+    .xpay-omt { background: #FFDA00; color: #111111; }
+    .xpay-whish { background: #E41037; color: #FFFFFF; }
+    .xfoot__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--sub); letter-spacing: .04em; text-transform: uppercase; }
+    .xfoot__bottom p { margin: 0; }
+    .xfoot__bottom a { color: inherit; }
+    @media (max-width: 959px) {
+      .xfaq { grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
+      .xnews, .xfoot__top { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 719px) {
+      .xhelp { margin-top: 64px; }
+      .xhelp__card { grid-template-columns: auto minmax(0, 1fr); padding: 20px; }
+      .xhelp__btn { grid-column: 1 / -1; justify-content: center; }
+      .xfoot { margin-top: 88px; padding-top: 48px; }
+      .xfoot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
   <header class="top" data-top>
     <div class="top__bar">
       <a class="logo" href="../" aria-label="+961, back to the shop">+961</a>
+      <nav class="top__nav" aria-label="+961 shop"><a href="../shop.html">Shop</a><a class="top__more" href="../size-guide.html">Size guide</a><a class="top__more" href="../faq.html">FAQ</a></nav>
       <a class="top__wa" href="https://wa.me/9613179666" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8.2 8.2 0 1 1 6.9 3.8zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
     </div>
     <ol class="steps" data-steps aria-label="Your progress">
@@ -429,6 +511,25 @@
       </aside>
     </div>
 
+    <section class="xhelp" data-xhelp aria-labelledby="xfaq-title">
+      <div class="xhelp__card" data-rv>
+        <span class="xhelp__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8.2 8.2 0 1 1 6.9 3.8zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>
+        <div class="xhelp__text"><b>Not sure which size to pick?</b><span>Message us before you send a request. We reply on WhatsApp and help you choose.</span></div>
+        <a class="xhelp__btn" href="https://wa.me/9613179666?text=Hi%20%2B961%2C%20I%20have%20a%20question%20about%20an%20exchange." target="_blank" rel="noopener">Ask on WhatsApp <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="xfaq">
+        <div class="xfaq__head" data-rv><p class="xfaq__kicker">Questions</p><h2 id="xfaq-title">Exchange questions</h2><a class="xfaq__size" href="../size-guide.html">Open the size guide <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        <div class="xfaq__list" data-rv style="--d:120">
+          <details><summary>How long do I have to swap a size?</summary><p>7 days from the day your order arrives. The piece must be unworn and unwashed, with its original packaging.</p></details>
+          <details><summary>What if my piece arrived damaged or wrong?</summary><p>Tell us within 48 hours of delivery and we replace it for free. Choose “Damaged or wrong piece” above and send us photos on WhatsApp.</p></details>
+          <details><summary>How much does an exchange cost?</summary><p>Inside Lebanon, a size exchange costs one $4 delivery: we collect your piece and bring the new one in the same trip. A damaged or wrong piece is replaced at no cost.</p></details>
+          <details><summary>Can I get a refund instead?</summary><p>We offer exchanges rather than refunds.</p></details>
+          <details><summary>Where do I find my order number?</summary><p>It starts with 961-, like 961-K3P2Q. It’s in your order confirmation or WhatsApp message. Can’t find it? Message us on WhatsApp with your name and phone number.</p></details>
+          <details><summary>What happens after I send the request?</summary><p>We call you to confirm the pieces and pick a time that suits you. Then we collect your piece and bring the new one in the same trip.</p></details>
+        </div>
+      </div>
+    </section>
+
     <section class="done" data-done hidden aria-live="polite">
       <span class="done__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       <p class="done__ref" data-done-ref></p>
@@ -439,7 +540,34 @@
       <a class="btn btn--line" href="../">Back to the shop</a>
     </section>
   </main>
-  <footer class="foot"><a href="../">Shop</a><a href="../faq.html">FAQ</a><a href="../size-guide.html">Size guide</a></footer>
+  <footer class="xfoot">
+    <div class="wrap">
+      <section class="xnews" aria-labelledby="xnews-title">
+        <div><p class="xfoot__label">The +961 list</p><h2 class="xnews__title" id="xnews-title">New drops and restocks, first.</h2><p class="xnews__sub">Join the list and we email you when something new lands. Leave any time.</p></div>
+        <form class="xnews__form" data-news novalidate>
+          <label class="sr" for="xnews-email">Email address</label>
+          <div class="xnews__field"><input class="xnews__input" id="xnews-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Your email" aria-describedby="xnews-msg"><button class="xnews__btn" type="submit">Join <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+          <input class="sr" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="xnews__msg" id="xnews-msg" data-news-msg role="status" aria-live="polite"></p>
+          <p class="xnews__legal">By joining you agree to get emails from +961. <a href="../privacy.html#email-list">Privacy</a></p>
+        </form>
+      </section>
+      <div class="xfoot__top">
+        <div class="xfoot__brand"><a class="xfoot__logo" href="../" aria-label="+961, back to the shop">+961</a><p>Wherever you are, you're +961.</p></div>
+        <div class="xfoot__cols">
+          <div><p class="xfoot__label">Shop</p><a href="../hoodie.html">Hoodie</a><a href="../t-shirt.html">T-Shirt</a><a href="../shop.html">All products</a></div>
+          <div><p class="xfoot__label">Help</p><a href="../size-guide.html">Size guide</a><a href="../faq.html">FAQ</a><a href="../faq.html#delivery">Delivery</a><a href="./">Exchanges</a></div>
+          <div><p class="xfoot__label">+961</p><a href="../about.html">About</a><a href="https://www.instagram.com/961o.fficial/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/9613179666" target="_blank" rel="noopener">+961 3 179 666</a></div>
+        </div>
+      </div>
+      <div class="xfoot__pay"><p class="xfoot__label">We accept</p><ul>
+        <li class="xpay-cash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>Cash on delivery</li>
+        <li class="xpay-omt"><img src="../assets/img/omt-mark.png" alt="" width="278" height="96" loading="lazy">Pay<span class="sr"> (OMT Pay)</span></li>
+        <li class="xpay-whish"><img src="../assets/img/whish-mark-white.png?v=2" alt="" width="135" height="48" loading="lazy">Whish<span class="sr"> Money</span></li>
+      </ul></div>
+      <div class="xfoot__bottom"><p>© 2026 +961. All rights reserved.</p><p><a href="../privacy.html">Privacy &amp; cookies</a> · Lebanon</p></div>
+    </div>
+  </footer>
 
   <script>
   (function () {
@@ -702,7 +830,7 @@
         : 'We have your request. Send us photos of the piece on WhatsApp, then we will call you on ' + form.phone.value.trim() + ' to arrange a free replacement.';
       $('[data-done-wa]').href = waLink(r, order, name, false);
       $('[data-done-wa-text]').textContent = r === 'size' ? 'Message us on WhatsApp' : 'Send photos on WhatsApp';
-      $('[data-layout]').hidden = true; $('[data-intro]').hidden = true; $('[data-top]').classList.add('is-done');
+      $('[data-layout]').hidden = true; $('[data-intro]').hidden = true; $('[data-xhelp]').hidden = true; $('[data-top]').classList.add('is-done');
       var box = $('[data-done]'); box.hidden = false;
       window.scrollTo(0, 0);
       requestAnimationFrame(function () { box.classList.add('in'); setTimeout(burst, 350); });
@@ -722,6 +850,32 @@
     addBtn.addEventListener('click', function () { var it = addItem(true); setTimeout(function () { $('[data-piece]', it).focus({ preventScroll: true }); }, 50); });
     addItem(false);
     try { var q = new URLSearchParams(location.search).get('reason'); if (q && $('#r-' + q)) { $('#r-' + q).checked = true; sync(); } } catch (e) { /* ignore */ }
+
+    // the +961 email list in the footer: each sign-up is emailed to the shop
+    (function () {
+      var f = $('[data-news]'); if (!f) return;
+      var input = f.elements.email, btn = $('.xnews__btn', f), msg = $('[data-news-msg]', f), field = $('.xnews__field', f), busy = false;
+      function say(t, k) { msg.textContent = t; msg.classList.toggle('is-bad', k === 'bad'); msg.classList.toggle('is-ok', k === 'ok'); field.classList.toggle('is-bad', k === 'bad'); }
+      input.addEventListener('input', function () { if (field.classList.contains('is-bad')) say('', ''); });
+      f.addEventListener('submit', function (e) {
+        e.preventDefault(); if (busy) return;
+        var email = input.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Enter a valid email address.', 'bad'); input.focus(); return; }
+        if (f.elements.botcheck.checked) { say('You are on the list. Thank you.', 'ok'); return; }
+        busy = true; btn.disabled = true; say('Adding you…', '');
+        var data = new FormData();
+        data.append('access_key', WEB3FORMS_KEY);
+        data.append('subject', 'New +961 email list sign-up: ' + email);
+        data.append('from_name', '+961 Website');
+        data.append('Email', email);
+        data.append('Signed up on', 'returns/ (exchange page)');
+        data.append('Date', new Date().toLocaleString('en-GB', { timeZone: 'Asia/Beirut' }) + ' (Beirut time)');
+        fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error('send'); }); })
+          .then(function () { busy = false; btn.disabled = false; input.value = ''; say('You are on the list. Thank you.', 'ok'); })
+          .catch(function () { busy = false; btn.disabled = false; say('That did not go through. Please try again in a moment.', 'bad'); });
+      });
+    })();
 
     // the bar gets a soft shadow once the page scrolls
     var top = $('[data-top]');
