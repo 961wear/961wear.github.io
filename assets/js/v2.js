@@ -162,11 +162,13 @@
       });
     });
     var addBtn = $('[data-add]', pdp), label = $('[data-add-label]', pdp), sizes = $$('[data-size-pick]', pdp), timer;
+    var buyBtn = $('[data-buy-now]', pdp);
     sizes.forEach(function (b) {
       b.addEventListener('click', function () {
         chosen = b.getAttribute('data-size-pick');
         sizes.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
         addBtn.disabled = false;
+        if (buyBtn) buyBtn.disabled = false;
         label.textContent = 'Add to bag';
       });
     });
@@ -178,6 +180,13 @@
       clearTimeout(timer);
       timer = setTimeout(function () { label.textContent = 'Add to bag'; }, 1600);
       openBag();
+    });
+    // Buy now (owner, 2 Jan 2027): this piece in the chosen size goes in the bag (once; not again if it is already
+    // there), then straight to the checkout
+    if (buyBtn) buyBtn.addEventListener('click', function () {
+      if (!chosen || !PRODUCTS[id]) return;
+      if (!Cart.find(id, chosen)) Cart.add(id, chosen);
+      location.href = 'checkout.html';
     });
   }
 
