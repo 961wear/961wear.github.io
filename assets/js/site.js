@@ -1559,7 +1559,8 @@
       $('[data-co-subtotal]', co).textContent = cents(Cart.subtotal());
       var delEl = $('[data-co-delivery]', co), was = feeBeforeCode(), saved = appliedCode && was ? was : 0;
       delEl.textContent = f === null ? 'Quoted after you order' : f === 0 ? 'Free' : cents(f);
-      if (saved) { var s = doc.createElement('s'); s.className = 'stot__was'; s.textContent = cents(was); delEl.insertBefore(s, delEl.firstChild); }
+      var struck = saved || (f === 0 ? CONFIG.deliveryLebanon : 0);   // free delivery (code or over the threshold): $5.00 crossed out, then Free
+      if (struck) { var s = doc.createElement('s'); s.className = 'stot__was'; s.textContent = cents(struck); delEl.insertBefore(s, delEl.firstChild); }
       delEl.classList.toggle('is-muted', f === null);
       // the applied code, and what it saves
       var tags = $('[data-disc-tags]', co), savings = $('[data-co-savings]', co);
@@ -1586,7 +1587,7 @@
       if (eta) { eta.hidden = f === null; eta.textContent = 'Estimated delivery: ' + deliveryWindow() + '.'; }
       // the two shipping cards: standard shows $4 (or Free over the threshold), express shows the flat fee
       var stdP = $('[data-ship-std-price]', co), expP = $('[data-ship-exp-price]', co);
-      if (stdP) stdP.textContent = appliedCode || standardFee() === 0 ? 'Free' : cents(standardFee());
+      if (stdP) stdP.textContent = cents(CONFIG.deliveryLebanon);   // always the Standard price, $5.00 (owner, 2 Jan 2027); any free delivery shows in the summary
       if (expP) expP.textContent = appliedCode ? 'Free' : cents(CONFIG.deliveryExpress);
       var stdD = $('[data-ship-std-dates]', co), expD = $('[data-ship-exp-dates]', co);
       if (stdD) stdD.textContent = standardWindow();
