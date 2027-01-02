@@ -326,3 +326,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 /* one way to pay (Cash on delivery): a single card under the heading */
 @media (min-width: 768px) { .pay__grid--one { grid-template-columns: minmax(0, 26rem); } }
+
+/* the owner's +961 logo picture in place of the typed +961 on the home page (2 Jan 2027) */
+.hero__title--img { display: block; font-size: 0; line-height: 0; }
+.hero__logo { display: block; width: min(72vw, 600px); height: auto; margin: 0 auto; }
