@@ -2560,100 +2560,194 @@ html.ann-away .ann { opacity: 0; pointer-events: none; }
 .drawer__eta { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--muted); }
 .drawer__eta svg { flex: none; width: 18px; height: 18px; }
 
-/* ==========================================================================
-   Black checkout (29 Dec 2026): the owner asked for a black background on the
-   checkout, to match the rest of the shop. The layout, the words and the
-   buttons stay the same; only the colours change so everything stays easy
-   to read. The colours are the shop's own: near-black #080706 and cream.
-   ========================================================================== */
-html { color-scheme: dark; scrollbar-color: #3A3632 #080706; }
-html, body { background: #080706; }
-[data-theme="light"], [data-theme="dark"] {
-  --bg: #080706;
-  --fg: #F5F1E9;
-  --muted: #A39D96;
-  --line: rgba(255, 255, 255, .14);
-  --line-strong: rgba(255, 255, 255, .32);
-  --field: #141210;
-  background-color: #080706;
-  color: var(--fg);
-}
-[data-theme="dark"] ::selection, ::selection { background: #F5F1E9; color: #080706; }
-.header[data-theme="light"], .header[data-theme="dark"] { --hbg: #080706; }
-.intro, .curtain { background: #080706; color: #F5F1E9; }
-.cookie[data-theme="dark"] { box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .8); }
 
-section[data-checkout], section[data-checkout] [data-theme] {
-  --co-tint: rgba(47, 116, 232, .16);
-  --co-border: rgba(255, 255, 255, .34);
-  --co-line: rgba(255, 255, 255, .16);
-  --co-ink: #F5F1E9;
-  --co-sub: #A39D96;
-  --co-error: #FF5C5C;
-  --bg: #080706;
-  --fg: var(--co-ink);
-  --muted: var(--co-sub);
-  --line: var(--co-line);
-  --line-strong: var(--co-border);
-  --field: #100E0C;
-  background: #080706;
-  background-image: none;
-  color: var(--co-ink);
-}
-/* text boxes, ticks and round marks */
-section[data-checkout] .field__input, section[data-checkout] .field__input:focus { background: #100E0C; color: var(--co-ink); }
-section[data-checkout] .field__input::placeholder, section[data-checkout] .cfield__input::placeholder, section[data-checkout] .cfield__el:empty::before { color: #8F8983; }
-section[data-checkout] .choice__mark, section[data-checkout] .check__box { background: #100E0C; }
-section[data-checkout] .cfield__box { background: #100E0C; }
-section[data-checkout] .cfield__icon { color: var(--co-sub); }
-section[data-checkout] .cfield__tip, section[data-checkout] .brand-more__tip { background: #F5F1E9; color: #080706; }
-section[data-checkout] .brand-more__tip::after { border-top-color: #F5F1E9; }
-section[data-checkout] .brand-more__btn { border-color: var(--co-line); background: #100E0C; }
-section[data-checkout] .cardform__error { background: rgba(255, 92, 92, .1); }
-/* boxes and panels */
-section[data-checkout] .pay-unavail, section[data-checkout] .choice__panel, section[data-checkout] .whish__review, section[data-checkout] .free-tag { background: #100E0C; }
-section[data-checkout] .choices--tiles > .choice > label { border-color: var(--co-line); background: #100E0C; }
-section[data-checkout] .choices--tiles > .choice > label:hover { border-color: var(--co-border); }
-section[data-checkout] .choices--tiles > .choice > input:checked + label { background: #100E0C; }
-section[data-checkout] .choices--tiles .choice__panel { background: none; }
-section[data-checkout] .confirm { background: #080706; }
-section[data-checkout] .btn--outline { --btn-bg: transparent; --btn-fg: var(--co-ink); --btn-bd: var(--co-border); --btn-hover-bg: #141210; --btn-hover-fg: var(--co-ink); }
-/* express checkout: the Apple Pay button turns white, as Apple asks for dark pages */
-.express__title, .express__or { color: #A39D96; }
-.xpay--wallet { background: #FFFFFF; }
-.xpay--wallet:hover { background: #E9E9E9; }
-.xpay--wallet .xpay__text, .xpay--wallet .xpay__mark--apple { color: #000000; }
-/* order summary */
-section[data-checkout] .summary, section[data-checkout] .co__summary .summary { background: transparent; color: var(--co-ink); }
-section[data-checkout] .sline__media, section[data-checkout] .co__summary .sline__media { border-color: rgba(255, 255, 255, .16); background: #000000; }
-section[data-checkout] .co__summary .sline__qty { border-color: #080706; background: #F5F1E9; color: #080706; }
-section[data-checkout] .co__summary .sline__name, section[data-checkout] .co__summary .sline__price, section[data-checkout] .co__summary .stot, section[data-checkout] .co__summary [data-co-total] { color: var(--co-ink); }
-section[data-checkout] .co__summary .sline__meta, section[data-checkout] .co__summary [data-co-delivery].is-muted, section[data-checkout] .co__summary .stot__help, section[data-checkout] .co__summary .stot__cur, section[data-checkout] .co__summary .stot__note, section[data-checkout] .co__summary .disc__tag-x, section[data-checkout] .co__summary .disc__tag-note, section[data-checkout] .co__summary .stot__was { color: var(--co-sub); }
-section[data-checkout] .co__summary .stot__help:hover, section[data-checkout] .co__summary .stot__help[aria-expanded="true"] { color: var(--co-ink); }
-section[data-checkout] .co__summary .stot__tip { background: #141210; color: #DCD7CF; }
-section[data-checkout] .co__summary .disc__field { border-color: rgba(255, 255, 255, .2); background: #100E0C; }
-section[data-checkout] .co__summary .disc__field:focus-within { border-color: #F5F1E9; box-shadow: 0 0 0 1px #F5F1E9; }
-section[data-checkout] .co__summary .disc__field.is-error { border-color: var(--co-error); box-shadow: 0 0 0 1px var(--co-error); }
-section[data-checkout] .co__summary .disc__input { color: var(--co-ink); }
-section[data-checkout] .co__summary .disc__input::placeholder { color: #8F8983; }
-section[data-checkout] .co__summary .disc__apply { border-color: rgba(255, 255, 255, .12); background: #1A1816; color: #8F8983; }
-section[data-checkout] .co__summary .disc__apply:not(:disabled) { border-color: #F5F1E9; background: #F5F1E9; color: #080706; }
-section[data-checkout] .co__summary .disc__msg { color: var(--co-error); }
-section[data-checkout] .co__summary .disc__tag { background: #1F1C1A; color: #E8E3DB; }
-section[data-checkout] .co__summary .disc__tag-x:hover { background: #2E2A27; color: var(--co-ink); }
-section[data-checkout] .choice > label { background: #100E0C; }
-section[data-checkout] .choice > input:checked + label { background: var(--co-tint); }
-section[data-checkout] .choices--tiles > .choice > label, section[data-checkout] .choices--tiles > .choice > input:checked + label { background: #100E0C; }
-/* product photos now have a black background, so their tiles are black too */
+/* ==========================================================================
+   Checkout like the owner's Shopify checkout (2 Jan 2027), measured from the
+   two screenshots they sent: a white page under a black top bar (+961 in the
+   middle, a blue bag on the right), plain letters (no capitals), light grey
+   boxes, the chosen option in a pale blue box with a blue edge, a bright blue
+   Complete order button, and the order summary on the right. This replaces the
+   black checkout and the Back-only top bar. What the checkout does (cash on
+   delivery, Lebanon and Syria, $4 / $6, 961OFFICIAL) is unchanged.
+   ========================================================================== */
+html[data-page="checkout"] { color-scheme: light; --nav-h: 64px; --ann-h: 0px; }
+@media (min-width: 1000px) { html[data-page="checkout"] { --nav-h: 95px; } }
+html[data-page="checkout"], html[data-page="checkout"] body { background: #FFFFFF; }
+/* product photos have a black background, so their tiles are black too */
 .tile--light, .tile--dark, [data-theme="dark"] .tile--light, [data-theme="dark"] .tile--dark, .drawer .tile--light { background: #000000; }
-/* blue words are a little lighter on black so they stay easy to read */
-section[data-checkout] .text-link, section[data-checkout] .summary__edit, section[data-checkout] .apwait__links a, section[data-checkout] .cfield__clear { color: #7AAEFF; }
-/* pop-ups get a thin edge so they stand out from the black page */
-.modal__panel { box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 60px -20px rgba(0, 0, 0, .9); }
-/* Checkout top bar (30 Dec 2026): only Back and the +961 logo, the way the owner asked.
-   The menu, the links, Instagram, WhatsApp and the bag button are hidden on this page only. */
+/* no shop footer under the checkout, as on Shopify */
+html[data-page="checkout"] .footer { display: none; }
+
+/* the top bar: black, +961 in the middle, the blue bag on the right (it opens the bag); it scrolls away with the page */
+html[data-page="checkout"] .header { position: absolute; color: #FFFFFF; }
+html[data-page="checkout"] .header .header__bg { inset: 0; background: #000000; opacity: 1; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-page="checkout"] .header .header__bg::after,
+html[data-page="checkout"] .header .progress,
 html[data-page="checkout"] .header .menu-toggle,
 html[data-page="checkout"] .header .nav,
-html[data-page="checkout"] .header .header__right > * { display: none !important; }
-html[data-page="checkout"] .header .back-btn { margin-left: -4px; margin-right: 0; }
-html[data-page="checkout"] .header .back-btn::after { display: none; }
+html[data-page="checkout"] .header .back-btn,
+html[data-page="checkout"] .header .header-ig,
+html[data-page="checkout"] .header .header-wa,
+html[data-page="checkout"] .header .cart-btn__count { display: none !important; }
+html[data-page="checkout"] .header .logo { padding: 8px 4px; font: 400 19px/1 "Times New Roman", Times, serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #FFFFFF; }
+html[data-page="checkout"] .header .cart-btn { width: 44px; height: 44px; margin-right: -11px; color: #0E78FF; }
+html[data-page="checkout"] .header .cart-btn .icon { width: 27px; height: 27px; stroke-width: 1.7; }
+html[data-page="checkout"] .header .wrap,
+html[data-page="checkout"] section[data-checkout] > .wrap { max-width: calc(1023px + 2 * max(var(--gutter), 21px)); padding-left: max(var(--gutter), 21px, env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), 21px, env(safe-area-inset-right, 0px)); }
+
+/* the page: white, the computer's own letters (San Francisco on a Mac or iPhone), no capitals */
+section[data-checkout], section[data-checkout] [data-theme] {
+  --co-blue: #0E78FF;
+  --co-blue-dark: #0A64D8;
+  --co-tint: #F4F7FF;
+  --co-border: #DEDEDE;
+  --co-line: #DEDEDE;
+  --co-ink: #000000;
+  --co-sub: #707070;
+  --co-error: #DD1D1D;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --bg: #FFFFFF;
+  --fg: #000000;
+  --muted: #707070;
+  --line: #DEDEDE;
+  --line-strong: #DEDEDE;
+  --field: #FFFFFF;
+  background: #FFFFFF;
+  color: #000000;
+  font-family: var(--sans);
+  font-weight: 400;
+}
+html[data-page="checkout"] section[data-checkout], html[data-page="checkout"] section[data-checkout] * { text-transform: none !important; letter-spacing: normal !important; }
+html[data-page="checkout"] section[data-checkout].page-top { padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 40px); padding-bottom: 64px; }
+/* "Shop / Checkout" and the big "Checkout" title are not in the example: kept for screen readers only */
+html[data-page="checkout"] section[data-checkout] .page-head { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* two columns on a computer: the form (522px) and the order summary (417px), 84px apart, in the middle of the page */
+@media (min-width: 1000px) {
+  html[data-page="checkout"] section[data-checkout] .co { grid-template-columns: minmax(0, 522px) minmax(0, 417px); column-gap: clamp(40px, 6vw, 84px); justify-content: center; }
+  html[data-page="checkout"] section[data-checkout] .co__form { grid-column: 1; grid-row: 1; }
+  html[data-page="checkout"] section[data-checkout] .co__summary { grid-column: 2; grid-row: 1; order: 0; position: sticky; top: 24px; }
+}
+@media (max-width: 999px) {
+  html[data-page="checkout"] section[data-checkout] .co { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  html[data-page="checkout"] section[data-checkout] .co__form, html[data-page="checkout"] section[data-checkout] .co__summary { grid-column: 1; }
+  html[data-page="checkout"] section[data-checkout] .co__summary { order: -1; padding-bottom: 24px; border-bottom: 1px solid #DEDEDE; }
+}
+
+/* the form: Contact, Delivery, Payment, Billing address, one after another */
+html[data-page="checkout"] section[data-checkout] .co__form { gap: 0; }
+html[data-page="checkout"] section[data-checkout] .co__form > .co__step + .co__step { margin-top: 32px; }
+html[data-page="checkout"] section[data-checkout] .co__form > .co__bill { margin-top: 28px; }
+html[data-page="checkout"] section[data-checkout] .co__step { gap: 0; }
+html[data-page="checkout"] section[data-checkout] .co__step-head { margin: 0 0 16px; padding: 0; border: 0; }
+html[data-page="checkout"] section[data-checkout] .co__step-head .h3 { font: 600 21px/25px var(--sans); color: #000000; }
+html[data-page="checkout"] section[data-checkout] [data-step-payment] .co__step-head { margin-bottom: 4px; }
+html[data-page="checkout"] section[data-checkout] .co__step-sub { margin: 0 0 16px; font: 400 14px/20px var(--sans); color: #707070; }
+html[data-page="checkout"] section[data-checkout] .ship__head,
+html[data-page="checkout"] section[data-checkout] .co__bill-head { margin: 0 0 17px; font: 600 16px/19px var(--sans); color: #000000; }
+html[data-page="checkout"] section[data-checkout] [data-step-delivery] .ship { margin-top: 24px; }
+
+/* text boxes: 51px tall, light grey edge, the small grey name at the top once filled */
+html[data-page="checkout"] section[data-checkout] .co__fields,
+html[data-page="checkout"] section[data-checkout] .co__fields .cfields-2,
+html[data-page="checkout"] section[data-checkout] .cardform__billing { gap: 11px; }
+html[data-page="checkout"] section[data-checkout] .cfield__box { height: 51px; border: 1px solid #DEDEDE; border-radius: 10px; background: #FFFFFF; }
+html[data-page="checkout"] section[data-checkout] .cfield__box:hover { border-color: #DEDEDE; }
+html[data-page="checkout"] section[data-checkout] .cfield.is-focus .cfield__box,
+html[data-page="checkout"] section[data-checkout] .cfield__box:focus-within { border-color: #0E78FF; box-shadow: 0 0 0 1px #0E78FF; }
+html[data-page="checkout"] section[data-checkout] .cfield.is-invalid .cfield__box { border-color: #DD1D1D; box-shadow: 0 0 0 1px #DD1D1D; }
+html[data-page="checkout"] section[data-checkout] .cfield__input { padding: 0 11px; font: 400 16px/20px var(--sans); color: #000000; }
+html[data-page="checkout"] section[data-checkout] .cfield__input::placeholder { color: #707070; }
+html[data-page="checkout"] section[data-checkout] .cfield--text .cfield__input:not(:placeholder-shown) { padding-top: 16px; }
+html[data-page="checkout"] section[data-checkout] .cfield--select .cfield__input { padding: 16px 40px 0 11px; }
+html[data-page="checkout"] section[data-checkout] .cfield__label { left: 11px; top: 6px; font: 400 12px/16px var(--sans); color: #707070; }
+html[data-page="checkout"] section[data-checkout] .cfield__icon { right: 11px; color: #707070; }
+html[data-page="checkout"] section[data-checkout] .cfield__err { font-size: 14px; color: #DD1D1D; }
+@media (min-width: 1000px) {
+  html[data-page="checkout"] section[data-checkout] .cfield__input { font-size: 14px; }
+}
+/* the phone box: (?) then the phone number's country (Lebanon or Syria flag) with a small arrow, on the right */
+html[data-page="checkout"] section[data-checkout] .cfield--phone .cfield__input { padding-right: 112px; }
+html[data-page="checkout"] section[data-checkout] .cfield--phone .cfield__label { right: 112px; }
+html[data-page="checkout"] section[data-checkout] .cfield--phone .cfield__help { right: 81px; }
+html[data-page="checkout"] section[data-checkout] .cfield__cc { position: absolute; top: 50%; right: 11px; display: flex; align-items: center; gap: 4px; height: 32px; margin-top: -16px; color: #707070; }
+html[data-page="checkout"] section[data-checkout] .cfield__flag { display: block; width: 28px; height: 19px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06); }
+html[data-page="checkout"] section[data-checkout] .cfield__flag[hidden] { display: none; }
+html[data-page="checkout"] section[data-checkout] .cfield__cc-sel { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+html[data-page="checkout"] section[data-checkout] .cfield__cc:focus-within { outline: 2px solid #0E78FF; outline-offset: 2px; border-radius: 4px; }
+
+/* tick boxes: "Email me with news and offers", "Save this information for next time" */
+html[data-page="checkout"] section[data-checkout] .check { gap: 11px; font: 400 14px/20px var(--sans); color: #000000; }
+html[data-page="checkout"] section[data-checkout] .check__box { border: 1px solid #DEDEDE; border-radius: 4px; background: #FFFFFF; }
+html[data-page="checkout"] section[data-checkout] .check input:checked + .check__box { border-color: #0E78FF; background: #0E78FF; color: #FFFFFF; }
+html[data-page="checkout"] section[data-checkout] .co__news,
+html[data-page="checkout"] section[data-checkout] .co__save { margin-top: 11px; }
+
+/* choices (shipping method, billing address): one box with 10px corners, rows split by a thin line,
+   the chosen row pale blue with a blue edge and a filled blue dot */
+html[data-page="checkout"] section[data-checkout] .choice > label { min-height: 50px; gap: 4px 12px; padding: 14px 15px; border: 1px solid #DEDEDE; background: #FFFFFF; }
+html[data-page="checkout"] section[data-checkout] .choice > label:hover { border-color: #DEDEDE; }
+html[data-page="checkout"] section[data-checkout] .choice > input:checked + label { border-color: #0E78FF; background: #F4F7FF; }
+html[data-page="checkout"] section[data-checkout] .choice.is-first label { border-top-left-radius: 10px; border-top-right-radius: 10px; }
+html[data-page="checkout"] section[data-checkout] .choice.is-last > label { border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; }
+html[data-page="checkout"] section[data-checkout] .choice__mark { width: 18px; height: 18px; border: 1px solid #DEDEDE; background: #FFFFFF; }
+html[data-page="checkout"] section[data-checkout] .choice__mark::after { inset: 5px; background: #FFFFFF; }
+html[data-page="checkout"] section[data-checkout] .choice > input:checked + label .choice__mark { border-color: #0E78FF; background: #0E78FF; }
+html[data-page="checkout"] section[data-checkout] .choice__title { font: 600 14px/20px var(--sans); color: #000000; }
+html[data-page="checkout"] section[data-checkout] .choice--ship .ship__price { font: 600 14px/20px var(--sans); color: #000000; }
+html[data-page="checkout"] section[data-checkout] .choice--ship .ship__desc { display: block; margin-top: 0; font: 400 14px/20px var(--sans); color: #000000; }
+html[data-page="checkout"] section[data-checkout] .choice--ship > label { column-gap: 12px; }
+
+/* Payment: "Cash on Delivery (COD)" in the pale blue box, and under it a grey panel with one centred line */
+html[data-page="checkout"] section[data-checkout] .choices--tiles { display: flex; flex-direction: column; gap: 0; }
+html[data-page="checkout"] section[data-checkout] .choices--tiles > .choice { display: block; }
+html[data-page="checkout"] section[data-checkout] .choices--tiles > .choice[hidden] { display: none; }
+html[data-page="checkout"] section[data-checkout] .choices--tiles > .choice > label { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; min-height: 50px; padding: 14px 15px; border: 1px solid #DEDEDE; border-radius: 0 !important; background: #FFFFFF; box-shadow: none; }
+html[data-page="checkout"] section[data-checkout] .choices--tiles > .choice > input:checked + label { border-color: #0E78FF; background: #F4F7FF; box-shadow: none; }
+html[data-page="checkout"] section[data-checkout] .choices--tiles > .choice.is-first > label { border-top-left-radius: 10px !important; border-top-right-radius: 10px !important; }
+html[data-page="checkout"] section[data-checkout] .choices--tiles > .choice.is-last > input:not(:checked) + label { border-bottom-left-radius: 10px !important; border-bottom-right-radius: 10px !important; }
+html[data-page="checkout"] section[data-checkout] .choices--tiles .tile__icon { display: none; }
+html[data-page="checkout"] section[data-checkout] .choices--tiles .choice__title { font: 600 14px/20px var(--sans); color: #000000; }
+html[data-page="checkout"] section[data-checkout] .choices--tiles .choice__panel { margin: 0; padding: 15px 16px; border: 1px solid #DEDEDE !important; border-top: 0 !important; border-radius: 0 !important; background: #F6F6F6; }
+html[data-page="checkout"] section[data-checkout] .choices--tiles > .choice.is-last .choice__panel { border-bottom-left-radius: 10px !important; border-bottom-right-radius: 10px !important; }
+html[data-page="checkout"] section[data-checkout] .choices--tiles .choice__panel-text { font: 400 14px/20px var(--sans); color: #000000; text-align: center; }
+
+/* Billing address: the two rows; "Use a different billing address" opens the boxes in a grey panel under it */
+html[data-page="checkout"] section[data-checkout] .choices--group > .choice:first-child { margin-top: 0; }
+html[data-page="checkout"] section[data-checkout] .choice--bill > label { grid-template-columns: 18px minmax(0, 1fr); }
+html[data-page="checkout"] section[data-checkout] .choice--bill.is-last > input:checked + label { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+html[data-page="checkout"] section[data-checkout] .choice--bill .cardform__billing { padding: 15px; border: 1px solid #DEDEDE; border-top: 0; border-radius: 0 0 10px 10px; background: #F6F6F6; }
+html[data-page="checkout"] section[data-checkout] .choice--bill .cardform__billing[hidden] { display: none; }
+
+/* the Complete order button: bright blue, 51px, 10px corners; no lift or shadow */
+html[data-page="checkout"] section[data-checkout] .co__submit { margin-top: 16px; gap: 14px; }
+html[data-page="checkout"] section[data-checkout] .btn { min-height: 51px; border-radius: 10px; font: 600 16px/1 var(--sans); }
+html[data-page="checkout"] section[data-checkout] .btn:not(.btn--wa):not(.btn--outline) { --btn-bg: #0E78FF; --btn-fg: #FFFFFF; --btn-bd: #0E78FF; --btn-hover-bg: #0A64D8; --btn-hover-fg: #FFFFFF; }
+html[data-page="checkout"] section[data-checkout] .btn:hover, html[data-page="checkout"] section[data-checkout] .btn:not(:disabled):hover { transform: none; box-shadow: none; }
+html[data-page="checkout"] section[data-checkout] .co__submit-note { font: 400 14px/20px var(--sans); color: #707070; }
+html[data-page="checkout"] section[data-checkout] .co__alt { font: 400 14px/20px var(--sans); color: #707070; text-align: left; }
+html[data-page="checkout"] section[data-checkout] .co__alt + .co__alt { margin-top: -8px; }
+html[data-page="checkout"] section[data-checkout] .text-link, html[data-page="checkout"] section[data-checkout] .summary__edit { color: #0E78FF; }
+
+/* the order summary (right): 18px between pieces; Discount code box and Apply button side by side; no (?) by Shipping */
+html[data-page="checkout"] section[data-checkout] .co__summary .summary__lines { gap: 18px; }
+html[data-page="checkout"] section[data-checkout] .co__summary .sline { column-gap: 14px; }
+html[data-page="checkout"] section[data-checkout] .co__summary .sline__media { background: #FFFFFF; }
+html[data-page="checkout"] section[data-checkout] .co__summary .sline__meta { font: 400 12px/16px var(--sans); color: #707070; }
+html[data-page="checkout"] section[data-checkout] .co__summary .stot__help, html[data-page="checkout"] section[data-checkout] .co__summary .stot__tip { display: none !important; }
+html[data-page="checkout"] section[data-checkout] .co__summary .disc { margin-top: 24px; }
+html[data-page="checkout"] section[data-checkout] .co__summary .disc__field { height: auto; gap: 11px; border: 0; border-radius: 0; background: none; box-shadow: none !important; }
+html[data-page="checkout"] section[data-checkout] .co__summary .disc__input { height: 51px; padding: 0 11px; border: 1px solid #DEDEDE; border-radius: 10px; background: #FFFFFF; font: 400 16px/20px var(--sans); }
+html[data-page="checkout"] section[data-checkout] .co__summary .disc__input:focus { border-color: #0E78FF; box-shadow: 0 0 0 1px #0E78FF; }
+html[data-page="checkout"] section[data-checkout] .co__summary .disc__field.is-error .disc__input { border-color: #DD1D1D; box-shadow: 0 0 0 1px #DD1D1D; }
+html[data-page="checkout"] section[data-checkout] .co__summary .disc__apply { height: 51px; min-width: 72px; margin: 0; padding: 0 16px; border: 1px solid #DEDEDE; border-radius: 10px; background: #F5F5F5; color: #707070; font: 600 14px/1 var(--sans); }
+html[data-page="checkout"] section[data-checkout] .co__summary .disc__apply:not(:disabled) { border-color: #0E78FF; background: #0E78FF; color: #FFFFFF; }
+html[data-page="checkout"] section[data-checkout] .co__summary .stot { margin-top: 24px; }
+html[data-page="checkout"] section[data-checkout] .co__summary .stot__row--total { margin-top: 12px; }
+@media (min-width: 1000px) {
+  html[data-page="checkout"] section[data-checkout] .co__summary .disc__input { font-size: 14px; }
+}
+
+/* the thank-you page and the empty bag sit on the same white page */
+html[data-page="checkout"] section[data-checkout] .confirm { background: #FFFFFF; }

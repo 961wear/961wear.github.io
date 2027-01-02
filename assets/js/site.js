@@ -1553,7 +1553,7 @@
         // like the example the owner sent (28 Dec 2026): picture with the quantity on a badge, the name, "size / colour", the price
         return '<li class="sline"><div class="sline__media"><img src="' + p.thumb + '" alt="' + esc(p.name) + ' in ' + p.colour.toLowerCase() + '" width="600" height="750" loading="lazy" decoding="async"><span class="sline__qty"><span class="sr-only">Quantity </span>' + i.qty + '</span></div>' +
           '<p class="sline__name">' + esc(p.name) + '</p><p class="sline__price">' + cents(p.price * i.qty) + '</p>' +
-          '<p class="sline__meta">' + i.size + ' / ' + p.colour + '</p></li>';
+          '<p class="sline__meta">' + i.size + '</p></li>';
       }).join('');
       var f = fee();
       $('[data-co-subtotal]', co).textContent = cents(Cart.subtotal());
@@ -1586,8 +1586,8 @@
       if (eta) { eta.hidden = f === null; eta.textContent = 'Estimated delivery: ' + deliveryWindow() + '.'; }
       // the two shipping cards: standard shows $4 (or Free over the threshold), express shows the flat fee
       var stdP = $('[data-ship-std-price]', co), expP = $('[data-ship-exp-price]', co);
-      if (stdP) stdP.textContent = appliedCode ? 'Free' : feeText(standardFee());
-      if (expP) expP.textContent = appliedCode ? 'Free' : money(CONFIG.deliveryExpress);
+      if (stdP) stdP.textContent = appliedCode || standardFee() === 0 ? 'Free' : cents(standardFee());
+      if (expP) expP.textContent = appliedCode ? 'Free' : cents(CONFIG.deliveryExpress);
       var stdD = $('[data-ship-std-dates]', co), expD = $('[data-ship-exp-dates]', co);
       if (stdD) stdD.textContent = standardWindow();
       if (expD) expD.textContent = expressWindow();
@@ -1648,7 +1648,7 @@
     // the button and the line under it follow the payment method (the chosen row already explains the rest)
     // Apple Pay with Netlify ready: Pay now opens the Apple Pay page
     function appleChosen() { return cardMode === 'inline' && payment() === 'applepay' && dest === 'lebanon'; }
-    function submitLabel() { return inlineCard() || appleChosen() ? 'Pay now' : paysByCard() ? 'Continue to payment' : isWallet(payment()) && !walletPageOpen() ? 'Continue to ' + W(payment()).name : 'Place order'; }
+    function submitLabel() { return inlineCard() || appleChosen() ? 'Pay now' : paysByCard() ? 'Continue to payment' : isWallet(payment()) && !walletPageOpen() ? 'Continue to ' + W(payment()).name : 'Complete order'; }
     function updateSubmit() {
       if (!sending) $('.btn__label', submitBtn).textContent = submitLabel();
       note.textContent = isWallet(payment()) ? 'Nothing is taken from your ' + W(payment()).account + ' now. You send the money yourself after you order.' : dest !== 'lebanon' ? '' : inlineCard() || appleChosen() ? 'Your order is confirmed as soon as the payment goes through.' : payment() === 'cod' ? 'We call you to arrange delivery.' : '';
@@ -1680,10 +1680,49 @@
     var billingFields = $('[data-billing-fields]', co), billSame = $('#bill-same', co);
     billSame.addEventListener('change', function () {
       billingFields.hidden = billSame.checked;
+      var opt = $('input[name="billing"][value="' + (billSame.checked ? 'same' : 'different') + '"]', co);
+      if (opt) opt.checked = true;
       ['billCountry', 'billAddress', 'billCity'].forEach(function (n) { setCfieldError(n, ''); });
       if (!billingFields.hidden) setTimeout(function () { field('billAddress').focus({ preventScroll: true }); }, 50);
       if (ST) ST.refresh();
     }, sig);
+    // Billing address (like the owner's Shopify checkout): "Same as shipping address" or "Use a different billing address"
+    $$('input[name="billing"]', co).forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (!r.checked) return;
+        billSame.checked = r.value === 'same';
+        billSame.dispatchEvent(new Event('change'));
+      }, sig);
+    });
+    // "Save this information for next time": when ticked, the contact and delivery details are kept on this phone or
+    // computer only (in its own storage, never sent anywhere) and filled in on the next visit; unticked, they are removed
+    var SAVE_KEY = '961-saved-info', SAVE_FIELDS = ['email', 'firstName', 'lastName', 'address', 'address2', 'city', 'postcode', 'phone'];
+    var saveBox = field('saveInfo'), ccSel = field('phoneCountry'), ccTouched = false;
+    // the flag in the phone box: the phone number's country, Lebanon (+961) or Syria (+963); it follows Country/Region until changed
+    function syncFlag() { $$('[data-flag]', co).forEach(function (f) { f.hidden = f.getAttribute('data-flag') !== ccSel.value; }); }
+    if (ccSel) {
+      ccSel.addEventListener('change', function () { ccTouched = true; syncFlag(); }, sig);
+      countrySel.addEventListener('change', function () { if (!ccTouched && $('option[value="' + countrySel.value + '"]', ccSel)) { ccSel.value = countrySel.value; syncFlag(); } }, sig);
+      ccSel.value = 'Lebanon'; syncFlag();
+    }
+    (function () {
+      var v = null;
+      try { v = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { v = null; }
+      if (!v || typeof v !== 'object') return;
+      SAVE_FIELDS.forEach(function (n) { var el = field(n); if (el && !el.value && typeof v[n] === 'string') el.value = v[n].slice(0, 200); });
+      if (CONFIG.deliveryCountries.indexOf(v.country) > -1 && v.country !== countrySel.value) { countrySel.value = v.country; countrySel.dispatchEvent(new Event('change')); }
+      if (ccSel && typeof v.phoneCountry === 'string' && $('option[value="' + v.phoneCountry + '"]', ccSel)) { ccSel.value = v.phoneCountry; ccTouched = v.phoneCountry !== countrySel.value; syncFlag(); }
+      if (saveBox) saveBox.checked = true;
+    })();
+    function saveInfo() {
+      try {
+        if (saveBox && saveBox.checked) {
+          var v = { country: countrySel.value, phoneCountry: ccSel ? ccSel.value : '' };
+          SAVE_FIELDS.forEach(function (n) { var el = field(n); if (el) v[n] = el.value.trim().slice(0, 200); });
+          localStorage.setItem(SAVE_KEY, JSON.stringify(v));
+        } else localStorage.removeItem(SAVE_KEY);
+      } catch (e) { /* storage turned off: nothing is kept */ }
+    }
     $$('input[name="payment"]', co).forEach(function (r) {
       r.addEventListener('change', function () {
         $('[data-pay-error]', co).hidden = true;
@@ -1729,6 +1768,7 @@
       $('[data-pay-error]', co).hidden = !!pay;
       if (!pay) bad.push($('input[name="payment"]:not(:disabled)', co));
       if (!whatsapp && inlineCard()) bad = bad.concat(validateCard());
+      else bad = bad.concat(billingBad());
       return bad;
     }
     function check(whatsapp) {
@@ -1904,6 +1944,10 @@
       var nameOk = nm.value.trim().length >= 2;
       setCfieldError('cardName', nameOk ? '' : 'Enter your name exactly as it’s written on your card');
       if (!nameOk) bad.push(nm);
+      return bad.concat(billingBad());
+    }
+    function billingBad() {
+      var bad = [];
       if (!billSame.checked) {
         [['billCountry', 'Enter a country'], ['billAddress', 'Enter an address'], ['billCity', 'Enter a city']].forEach(function (c) {
           var el = field(c[0]), ok = el.value.trim().length >= 2;
@@ -1940,7 +1984,7 @@
     var checkoutRef = orderRef();
     // only the card form asks for a billing address
     function billingText() {
-      if (!inlineCard() || billSame.checked) return 'Same as shipping address';
+      if (billSame.checked) return 'Same as shipping address';
       var parts = ['billAddress', 'billCity', 'billCountry'].map(function (n) { return field(n).value.trim().replace(/\s*\n\s*/g, ', '); }).filter(Boolean);
       return parts.length ? parts.join(', ') : 'Different address (not filled in)';
     }
@@ -1950,6 +1994,7 @@
         ref: checkoutRef,
         name: fullName(),
         phone: field('phone').value.trim(),
+        phoneCountry: field('phoneCountry') ? field('phoneCountry').selectedOptions[0].textContent : '',
         email: field('email').value.trim(),
         news: field('news').checked,
         intl: dest !== 'lebanon',
@@ -2036,6 +2081,7 @@
         'Total': totalText(o),
         'Full name': o.name,
         'Phone number': o.phone,
+        'Phone country': o.phoneCountry || 'Lebanon (+961)',
         'Email': o.email || 'Not given',
         'Email me with news and offers': o.news ? 'Yes' : 'No',
         'Delivery': o.intl ? 'Outside Lebanon: ' + o.dest : o.dest || 'Lebanon',
@@ -2201,6 +2247,7 @@
       notice.hidden = true;
       cardError('');
       if (!check()) return;
+      saveInfo();
       var o = collect();
       if (paysByCard()) { if (o.payment === 'applepay' && cardMode === 'inline') payAppleWhenReady(o); else if (inlineCard()) payInline(o); else startCardLink(o); return; }
       var kind = isWallet(o.payment) ? 'whish' : o.intl ? 'intl' : o.payment;   // 'whish': Whish Money or OMT Pay
@@ -2212,6 +2259,7 @@
     // WhatsApp stays available as a second option
     waAlt.addEventListener('click', function (e) {
       if (sending || !check(true)) { e.preventDefault(); return; }
+      saveInfo();
       var o = collect();
       waAlt.href = waLink(waMessage(o));
       setTimeout(function () { showConfirmation(o, 'whatsapp'); }, 60);
