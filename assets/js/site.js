@@ -12,12 +12,12 @@
     whatsapp: '9613179666',              // used for every WhatsApp link
     phoneDisplay: '+961 3 179 666',
     instagram: 'https://www.instagram.com/961o.fficial/',
-    deliveryLebanon: 4,                  // PLACEHOLDER: standard delivery fee in USD inside Lebanon
-    deliveryExpress: 6,                  // PLACEHOLDER: express delivery fee in USD inside Lebanon
+    deliveryLebanon: 5,                  // standard delivery fee in USD inside Lebanon (owner, 2 Jan 2027: Standard $5 only)
+    deliveryExpress: 6,                  // not offered any more (owner, 2 Jan 2027: no Express); kept for old code paths
     freeDeliveryOver: 99,                // orders over this amount (USD, before delivery) get free standard delivery in Lebanon
     // The only countries at checkout (30 Dec 2026, the owner's request). Both get exactly the same: the same
     // delivery fees, free delivery over freeDeliveryOver, the discount codes, Cash on delivery and delivery time.
-    deliveryCountries: ['Lebanon', 'Syria'],
+    deliveryCountries: ['Lebanon'],       // owner, 2 Jan 2027: Lebanon only
     // Discount codes for free delivery in Lebanon (standard and express), typed in the checkout's Discount code box
     // in any letters, with or without spaces. Keep equal to FREE_DELIVERY_CODES in netlify/functions/lib/catalog.mjs,
     // which works out the card and Apple Pay amount.
@@ -1532,7 +1532,7 @@
     // which shipping method is picked (Lebanon only); 'standard' by default
     var shipBlock = $('[data-ship]', co);
     function shipMethod() { var r = $('input[name="shipping"]:checked', co); return r ? r.value : 'standard'; }
-    function standardFee() { return deliveryFee(Cart.subtotal()); }   // $4, or Free over the threshold
+    function standardFee() { return deliveryFee(Cart.subtotal()); }   // $5, or Free over the threshold
     // the delivery fee before any code, and the fee the customer pays (free with a free-delivery code)
     function feeBeforeCode() {
       if (dest !== 'lebanon') return null;
@@ -1574,8 +1574,8 @@
       var tip = $('[data-ship-tip]', co);
       if (tip) tip.textContent = f === null
         ? 'Outside Lebanon, we confirm the shipping cost with you before you pay.'
-        : appliedCode ? 'Your code ' + appliedCode + ' gives you free delivery, standard or express. Estimated delivery: ' + deliveryWindow() + '.'
-        : 'Delivery in Lebanon and Syria is ' + money(CONFIG.deliveryLebanon) + ' (express ' + money(CONFIG.deliveryExpress) + '), and standard delivery is free on orders over ' + money(CONFIG.freeDeliveryOver) + '. ' + freeDeliveryLine(Cart.subtotal()) + ' Estimated delivery: ' + deliveryWindow() + '.';
+        : appliedCode ? 'Your code ' + appliedCode + ' gives you free delivery. Estimated delivery: ' + deliveryWindow() + '.'
+        : 'Delivery in Lebanon is ' + money(CONFIG.deliveryLebanon) + ', and free on orders over ' + money(CONFIG.freeDeliveryOver) + '. ' + freeDeliveryLine(Cart.subtotal()) + ' Estimated delivery: ' + deliveryWindow() + '.';
       var freeTag = $('[data-co-free-tag]', co);
       if (freeTag) freeTag.hidden = f === null;  // free delivery is for Lebanon only
       var freeNote = $('[data-co-free-note]', co);
@@ -1658,7 +1658,7 @@
     }
 
     // destination
-    // the Country/Region list: Lebanon and Syria, treated exactly the same (any other country would be quoted)
+    // the Country/Region list: Lebanon only (owner, 2 Jan 2027; any other country would be quoted)
     var countrySel = field('country');
     showPaymentChoices();
     function onCountry() {
@@ -1678,12 +1678,14 @@
     });
     // "Use shipping address as billing address": untick it to type a different billing address
     var billingFields = $('[data-billing-fields]', co), billSame = $('#bill-same', co);
+    // the billing boxes that must be filled in (like the owner's Shopify checkout: postal code and phone are optional)
+    var BILL_REQ = [['billFirst', 'Enter a first name', 1], ['billLast', 'Enter a last name', 1], ['billAddress', 'Enter an address', 2], ['billCity', 'Enter a city', 2]];
     billSame.addEventListener('change', function () {
       billingFields.hidden = billSame.checked;
       var opt = $('input[name="billing"][value="' + (billSame.checked ? 'same' : 'different') + '"]', co);
       if (opt) opt.checked = true;
-      ['billCountry', 'billAddress', 'billCity'].forEach(function (n) { setCfieldError(n, ''); });
-      if (!billingFields.hidden) setTimeout(function () { field('billAddress').focus({ preventScroll: true }); }, 50);
+      BILL_REQ.forEach(function (c) { setCfieldError(c[0], ''); });
+      if (!billingFields.hidden) setTimeout(function () { field('billFirst').focus({ preventScroll: true }); }, 50);
       if (ST) ST.refresh();
     }, sig);
     // Billing address (like the owner's Shopify checkout): "Same as shipping address" or "Use a different billing address"
@@ -1698,7 +1700,7 @@
     // computer only (in its own storage, never sent anywhere) and filled in on the next visit; unticked, they are removed
     var SAVE_KEY = '961-saved-info', SAVE_FIELDS = ['email', 'firstName', 'lastName', 'address', 'address2', 'city', 'postcode', 'phone'];
     var saveBox = field('saveInfo'), ccSel = field('phoneCountry'), ccTouched = false;
-    // the flag in the phone box: the phone number's country, Lebanon (+961) or Syria (+963); it follows Country/Region until changed
+    // the flag in the phone box: the phone number's country, Lebanon (+961); it follows Country/Region until changed
     function syncFlag() { $$('[data-flag]', co).forEach(function (f) { f.hidden = f.getAttribute('data-flag') !== ccSel.value; }); }
     if (ccSel) {
       ccSel.addEventListener('change', function () { ccTouched = true; syncFlag(); }, sig);
@@ -1949,8 +1951,8 @@
     function billingBad() {
       var bad = [];
       if (!billSame.checked) {
-        [['billCountry', 'Enter a country'], ['billAddress', 'Enter an address'], ['billCity', 'Enter a city']].forEach(function (c) {
-          var el = field(c[0]), ok = el.value.trim().length >= 2;
+        BILL_REQ.forEach(function (c) {
+          var el = field(c[0]), ok = el.value.trim().length >= c[2];
           setCfieldError(c[0], ok ? '' : c[1]);
           if (!ok) bad.push(el);
         });
@@ -1969,8 +1971,8 @@
     ['firstName', 'lastName'].forEach(function (n) {
       field(n).addEventListener('input', function () { if (!nameTyped) { cardName.value = fullName(); syncClear(); } }, sig);
     });
-    ['billCountry', 'billAddress', 'billCity'].forEach(function (n) {
-      field(n).addEventListener('input', function () { if (field(n).value.trim().length >= 2) setCfieldError(n, ''); }, sig);
+    BILL_REQ.forEach(function (c) {
+      field(c[0]).addEventListener('input', function () { if (field(c[0]).value.trim().length >= c[2]) setCfieldError(c[0], ''); }, sig);
     });
     // the (?) next to Security code
     var cvcHelp = $('[data-cvc-help]', co), cvcTip = $('[data-cvc-tip]', co);
@@ -1985,7 +1987,9 @@
     // only the card form asks for a billing address
     function billingText() {
       if (billSame.checked) return 'Same as shipping address';
-      var parts = ['billAddress', 'billCity', 'billCountry'].map(function (n) { return field(n).value.trim().replace(/\s*\n\s*/g, ', '); }).filter(Boolean);
+      var v = function (n) { var el = field(n); return el ? el.value.trim().replace(/\s*\n\s*/g, ', ') : ''; };
+      var parts = [(v('billFirst') + ' ' + v('billLast')).trim(), v('billAddress'), v('billAddress2'), (v('billCity') + ' ' + v('billPostcode')).trim(), v('billCountry')].filter(Boolean);
+      if (v('billPhone')) parts.push('phone ' + v('billPhone'));
       return parts.length ? parts.join(', ') : 'Different address (not filled in)';
     }
     function collect() {
@@ -2077,7 +2081,7 @@
         'Subtotal': money(o.subtotal),
         'Shipping method': o.shipLabel ? o.shipLabel + ' (arrives ' + deliveryWindow() + ')' : 'To be arranged (outside Lebanon)',
         'Delivery fee': o.fee === null ? 'To be quoted (outside Lebanon)' : o.fee === 0 ? (o.code ? 'Free (discount code ' + o.code + ')' : 'Free (order over ' + money(CONFIG.freeDeliveryOver) + ')') : money(o.fee),
-        'Discount code': o.code ? o.code + (o.intl ? ' (free delivery is for Lebanon and Syria only, so it does not apply here)' : ' (free delivery)') : 'None',
+        'Discount code': o.code ? o.code + (o.intl ? ' (free delivery is for Lebanon only, so it does not apply here)' : ' (free delivery)') : 'None',
         'Total': totalText(o),
         'Full name': o.name,
         'Phone number': o.phone,
@@ -2341,6 +2345,8 @@
       else {
         var country = field('billCountry').value.trim();
         d.address = { line1: field('billAddress').value.trim().slice(0, 200), city: field('billCity').value.trim().slice(0, 200) };
+        if (field('billAddress2').value.trim()) d.address.line2 = field('billAddress2').value.trim().slice(0, 200);
+        if (field('billPostcode').value.trim()) d.address.postal_code = field('billPostcode').value.trim().slice(0, 20);
         if (/leban|^lb$|لبنان/i.test(country)) d.address.country = 'LB';
         else if (country) d.address.line2 = country.slice(0, 200);
       }
